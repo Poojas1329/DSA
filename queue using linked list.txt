@@ -1,96 +1,120 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
-struct Node {
-    char data[100];
-    struct Node* next;
+struct node
+{
+    int data;
+    struct node *next;
 };
 
-struct Node* front = NULL;
-struct Node* rear = NULL;
+struct node *front = NULL;
+struct node *rear = NULL;
 
-void enqueue(char value[])
+// Add customer (Enqueue)
+void add()
 {
-    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
-    strcpy(newNode->data, value);
-    newNode->next = NULL;
-    if (rear == NULL)
+    struct node *newnode;
+    newnode = (struct node*)malloc(sizeof(struct node));
+
+    printf("Enter customer number: ");
+    scanf("%d", &newnode->data);
+
+    newnode->next = NULL;
+
+    if(front == NULL)
     {
-        front = rear = newNode;
+        front = rear = newnode;
     }
     else
     {
-        rear->next = newNode;
-        rear = newNode;
+        rear->next = newnode;
+        rear = newnode;
     }
-    printf("Customer arrived: %s\n", value);
+
+    printf("Customer added successfully.\n");
 }
 
-void dequeue()
+// Delete customer (Dequeue)
+void delete()
 {
-    if (front == NULL)
-    {
-        printf("No customer in queue.\n");
-        return;
-    }
-    struct Node* temp = front;
-    printf("Customer served: %s\n", temp->data);
-    front = front->next;
-    if (front == NULL) rear = NULL;
-    free(temp);
-}
+    struct node *temp;
 
-void displayQueue()
-{
-    if (front == NULL)
+    if(front == NULL)
     {
         printf("Queue is empty.\n");
-        return;
     }
-    struct Node* temp = front;
-    printf("Waiting Customers:\n");
-    while (temp != NULL)
+    else
     {
-        printf("%s\n", temp->data);
-        temp = temp->next;
+        temp = front;
+        printf("Served customer: %d\n", temp->data);
+
+        front = front->next;
+
+        if(front == NULL)
+            rear = NULL;
+
+        free(temp);
     }
 }
 
+// Display queue
+void display()
+{
+    struct node *temp;
+
+    if(front == NULL)
+    {
+        printf("Queue is empty.\n");
+    }
+    else
+    {
+        temp = front;
+
+        printf("Queue elements are: ");
+
+        while(temp != NULL)
+        {
+            printf("%d ", temp->data);
+            temp = temp->next;
+        }
+        printf("\n");
+    }
+}
+
+// Main function
 int main()
 {
-    int choice;
-    char name[100];
+    int ch;
+
     do
     {
-        printf("\n--- Service Window (Queue) ---\n");
-        printf("1. Add Customer\n");
-        printf("2. Serve Customer\n");
-        printf("3. Show Queue\n");
-        printf("4. Exit\n");
-        printf("Enter choice: ");
-        scanf("%d", &choice);
-        getchar();
-        switch (choice)
+        printf("\n1. Add Customer");
+        printf("\n2. Delete Customer");
+        printf("\n3. Display Queue");
+        printf("\n4. Exit");
+
+        printf("\nEnter your choice: ");
+        scanf("%d", &ch);
+
+        switch(ch)
         {
-        case 1:
-            printf("Enter customer name: ");
-            fgets(name, sizeof(name), stdin);
-            name[strcspn(name, "\n")] = 0;
-            enqueue(name);
-            break;
-        case 2:
-            dequeue();
-            break;
-        case 3:
-            displayQueue();
-            break;
-        case 4:
-            printf("Exiting queue system.\n");
-            break;
-        default:
-            printf("Invalid choice.\n");
+            case 1: add();
+                    break;
+
+            case 2: delete();
+                    break;
+
+            case 3: display();
+                    break;
+
+            case 4: printf("Exiting...");
+                    break;
+
+            default: printf("Invalid choice.");
         }
-    } while (choice != 4);
+
+    } while(ch != 4);
+
     return 0;
+}
 }
